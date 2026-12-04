@@ -5,9 +5,9 @@
 <h1 align="center">PREZEKC AI</h1>
 
 <p align="center">
-  <b>Give your AI coding assistant a process, not just a prompt</b><br>
-  <sub>A requirements-driven framework of skills, templates, and validators that walks your assistant<br>
-  from idea to verified code, one stage at a time, with you making the calls that matter.</sub>
+  <b>Structured software engineering for AI coding assistants.</b><br>
+  <sub>From requirements and system design to verified code — with durable context,<br>
+  clear architecture decisions, and human approval at every gate.</sub>
 </p>
 
 <p align="center">
@@ -97,7 +97,7 @@ Small changes and bugfixes do not restart `P01–P06`. On an existing project, t
 |:---|:---|:---|
 | **16 skills** | Task-focused instructions the assistant loads one at a time | [`skills/`](skills/) |
 | **6 roles** | Responsibilities (not six separate AIs): Research Analyst, System Analyst, Requirements Engineer, System Architect, Development Engineer, Verification Engineer | [`AGENTS.md`](AGENTS.md) |
-| **13+ templates** | Controlled formats for PRD, SRS, RTM, SDD (with stack rationale & Mermaid flowchart), continuity records (`project-context`, `decisions`, `verification-log`, `change-request`), and reviews | [`templates/`](templates/) |
+| **16 templates** | Controlled formats for PRD, SRS, RTM, SDD (with stack rationale & Mermaid flowchart), continuity records (`project-context`, `decisions`, `verification-log`, `change-request`), and reviews | [`templates/`](templates/) |
 | **5 Python tools** | Project CLI (`init`, `upgrade`, `status`, `check`), structure validator, requirement extractor, traceability validator, quality report gate | [`tools/`](tools/) |
 | **Governance & workflows** | Authority boundaries, next-action handoffs, full lifecycle, web, mobile, and brownfield maintenance workflows | [`core/`](core/) · [`workflows/`](workflows/) |
 
