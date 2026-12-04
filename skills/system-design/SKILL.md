@@ -228,7 +228,10 @@ Typical considerations include:
 - Deployment environment.
 - Long-term extensibility.
 
-Document the rationale for the recommended option.
+Document the rationale for the recommended option, including
+the selected programming language, framework, and database
+with explicit alternatives considered (record major choices
+in `decisions.md` as `ADR-*` and in SDD Section 4.5).
 
 Avoid introducing microservices, distributed systems,
 message brokers, or other infrastructure solely
@@ -291,6 +294,7 @@ requirements and implementation responsibilities.
 
 Supported diagram types include:
 
+- System Flowchart (Mermaid `flowchart` default, plus optional `.png`/`.svg` export).
 - Use Case Diagram.
 - Activity Diagram.
 - Sequence Diagram.
@@ -700,6 +704,8 @@ The design is ready for review when:
 - [ ] System boundaries are defined.
 - [ ] Architecture drivers are identified.
 - [ ] Major architectural decisions have rationale.
+- [ ] Technology stack (language, framework, database) and alternatives are justified and recorded (`ADR-*`).
+- [ ] Core system flowchart (Mermaid diagram or verified image reference) is included before coding (`P07`).
 - [ ] Components have explicit responsibilities.
 - [ ] Relevant behavior is modeled consistently.
 - [ ] Data structures satisfy applicable requirements.

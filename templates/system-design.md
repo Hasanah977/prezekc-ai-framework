@@ -121,6 +121,19 @@ integration constraints.]
 
 [Explain communication and ownership relationships.]
 
+### 4.5 Technology Stack and Justification
+
+> Complete this section before entering implementation (`P07`). Record consequential technology decisions in `decisions.md` (`ADR-*`).
+
+| Layer | Selected Technology | Version | Alternatives Considered | Rationale (Requirement / Constraint Fit) | ADR Ref |
+|---|---|---|---|---|---|
+| Programming Language | [e.g., TypeScript / Python / Kotlin] | [Version] | [Alternatives] | [Why this language fits requirements and team capability] | `ADR-001` |
+| Framework / Runtime | [e.g., Next.js / FastAPI / Flutter] | [Version] | [Alternatives] | [Why this framework fits scope and platform targets] | `ADR-002` |
+| Database / Storage | [e.g., PostgreSQL / SQLite / Firestore] | [Version] | [Alternatives] | [Why this database fits data model, consistency, and scale] | `ADR-003` |
+| Testing & Tooling | [e.g., pytest / vitest / Playwright] | [Version] | [Alternatives] | [Why these tools support required verification] | `ADR-004` |
+
+**Pre-Coding Approval Gate:** Do not begin production coding (`P07`) until the selected language, framework, database, rationale, and core system flowchart are reviewed and approved by the Project Owner.
+
 ## 5. Component Design
 
 ### CMP-001 — [Component Name]
@@ -159,9 +172,25 @@ integration constraints.]
 
 **Diagram:** [Diagram or source reference]
 
-### 6.2 Activity Models
+### 6.2 System Flowchart and Activity Models
 
-[Document relevant activity workflows.]
+Provide the primary end-to-end system flowchart before implementation (`P07`). Mermaid is the default format so the diagram renders automatically in Markdown viewers and remains version-controlled in Git.
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[User Input / Request]
+    B --> C{Validate Input}
+    C -- Invalid --> D[Return Validation Error]
+    D --> B
+    C -- Valid --> E[Execute Core Business Logic]
+    E --> F[(Read / Write Database)]
+    F --> G[Return Output / Update UI]
+    G --> H([End])
+```
+
+**Optional Static Image Reference:** If an exported diagram image (`.png` / `.svg`) is also required for external reports, link it here (e.g., `![System Flowchart](assets/system-flowchart.png)`) or mark `N/A`.
+
+**Related Requirements:** [SRS IDs]
 
 ### 6.3 Sequence Models
 

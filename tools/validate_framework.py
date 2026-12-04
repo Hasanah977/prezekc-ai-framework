@@ -22,6 +22,7 @@ EXPECTED_SKILLS = (
     'ui-design',
     'security-review',
     'code-quality',
+    'change-and-debugging',
 )
 EXPECTED_TEMPLATES = (
     'prd.md', 'srs.md', 'requirement-traceability-matrix.md',
@@ -30,6 +31,10 @@ EXPECTED_TEMPLATES = (
     'ui-design-review.md',
     'security-review.md',
     'code-quality-review.md',
+    'project-context.md',
+    'decisions.md',
+    'verification-log.md',
+    'change-request.md',
 )
 LINK_RE = re.compile(r'(?<!!)\[[^\]\n]+\]\((<[^>]+>|[^)]+)\)')
 HEADING_RE = re.compile(r'^\s{0,3}#{1,6}\s+\S', re.MULTILINE)

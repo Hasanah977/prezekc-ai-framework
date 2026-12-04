@@ -1,7 +1,7 @@
 
 # PREZEKC AI — Agent Operating Contract
 
-> PREZEKC AI Framework v0.1.0 | Universal Project Engineering Governance
+> PREZEKC AI Framework v0.4.0 | Universal Project Engineering Governance
 >
 > Scope: System Analysis · Requirements Engineering · Architecture · Implementation · Verification
 
@@ -483,3 +483,14 @@ The existing phase/approval/requirements contracts remain authoritative. Before 
 - **Security:** perform authorized defensive review and never disclose secrets or private data.
 - **Verification:** report exact checks and outcomes (`PASS`, `FAIL`, `NOT_RUN`, `BLOCKED`) rather than unsupported quality scores; use the [Quality Evidence Guide](docs/engineering-quality.md).
 - **Human handoff:** explain results concisely, propose one next action, and ask the owner at meaningful approval gates as before.
+
+<!-- PREZEKC-V040-EXTENSION: DO NOT DUPLICATE -->
+## v0.4.0 Continuity, Pre-Coding Design, and Multi-Tool CLI
+
+This section extends, and does not replace, the governance, approval, import-first, and engineering quality contracts above.
+
+- **Session continuity records:** Use [Project Context](templates/project-context.md), [Decisions (ADR)](templates/decisions.md), [Verification Log](templates/verification-log.md), and [Change Request](templates/change-request.md) to preserve durable project state across AI sessions.
+- **Session-start orientation:** Run `python .prezekc/framework/tools/prezekc.py status --project .` (when installed) or inspect `project-context.md` and `decisions.md` before scanning the full repository.
+- **Pre-coding design discipline (`P06`):** Before entering `P07`, document and obtain owner approval in [System Design Specification](templates/system-design.md) for the selected programming language, framework, database, rationale/alternatives (`decisions.md`), and core system flowchart (Mermaid default, plus optional `.png`/`.svg`).
+- **Brownfield maintenance:** Use [Change Control and Debugging](skills/change-and-debugging/SKILL.md) and [Maintenance Workflow](workflows/maintenance-and-change.md) for bugfixes and `CHG-*` requests without restarting `P01–P06`.
+- **Unified checks & non-invasive upgrades:** Use `prezekc.py check` for compact validation summaries and `prezekc.py upgrade --project PATH` to update `.prezekc/framework/` without modifying project files or custom entry-point rules.

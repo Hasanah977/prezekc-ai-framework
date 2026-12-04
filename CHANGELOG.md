@@ -77,6 +77,15 @@ CI confirmation for the final release commit must be recorded before publication
 - The acceptance example uses simulated project evidence and approval records.
 
 <!-- PREZEKC-V030-EXTENSION: DO NOT DUPLICATE -->
+## [0.2.0] - 2026-11-24
+
+### Added
+- Import-first PRD/SRS workflow (`docs/import-mode.md`).
+- `ui-ux-flow` and `task-breakdown` skills and companion templates (12 skills total).
+- `core/next-action.md` and `core/task-execution.md` protocols.
+- Single-project bootstrapper `tools/prezekc.py init --project PATH`.
+- Automated tests in `tests/test_v020_features.py`.
+
 ## [0.3.0] — Engineering Quality Candidate
 
 ### Added
@@ -94,3 +103,25 @@ CI confirmation for the final release commit must be recorded before publication
 - Import-first PRD/SRS, distinct owner approvals, SDD, UI/UX Flow, Task Breakdown, and P01–P09.
 
 **Status:** candidate until validation, actual-project acceptance review, and owner release approval are complete.
+
+## [0.4.0] - 2026-12-05
+
+### Added
+- **Continuity & change-control templates:** `templates/project-context.md`, `templates/decisions.md` (ADR), `templates/verification-log.md`, and `templates/change-request.md` (`CHG-*`).
+- **Brownfield maintenance:** `skills/change-and-debugging/SKILL.md` (16 skills total) and `workflows/maintenance-and-change.md` for bugfixes, root-cause analysis (RCA), and controlled `CHG-*` changes without restarting `P01–P06`.
+- **Expanded zero-dependency CLI (`tools/prezekc.py`):**
+  - `status --project PATH [--max-bytes 1500]` — compact session-start snapshot of active phase, detected baselines, continuity records, and git state.
+  - `check [--project PATH] [--strict] [--quality-report PATH]` — unified validation command with head-tail folded failure output.
+  - `upgrade --project PATH` — non-invasive upgrade of `.prezekc/framework/` that preserves root entry files and project artifacts.
+  - `init --target agents|claude|cursor|copilot|all` — multi-assistant entry-point adapters with a compact 1-screen skill routing table.
+- **Automated tests:** `tests/test_v040_features.py` covering new templates, skill frontmatter, SDD additions, and all new CLI commands.
+
+### Enhanced
+- **Pre-coding design discipline (`P06`):** `templates/system-design.md` and `skills/system-design/SKILL.md` now require explicit **Technology Stack & Justification** (language, framework, database, alternatives, ADR refs) and a **System Flowchart** (Mermaid default + optional `.png`/`.svg` image slot) prior to implementation (`P07`).
+- **Documentation & validator:** Updated `tools/validate_framework.py` (`--strict` now verifies all 16 skills and 13 templates), `AGENTS.md`, `FRAMEWORK.md`, `docs/installation.md`, and `README.md`.
+
+### Preserved
+- `P01–P09`, six engineering roles, import-first PRD/SRS, distinct human approval gates, and all v0.1.0–v0.3.0 skills and validators.
+
+### Inspiration Note
+- Session-start snapshot, compact routing table, unified folded checks, and non-invasive upgrade concepts were informed by public documentation of [INK-Q/agy-fast](https://github.com/INK-Q/agy-fast). All code and documentation in PREZEKC were independently authored in Python stdlib and Markdown.

@@ -1,7 +1,7 @@
 
 # PREZEKC AI — Framework Architecture
 
-> Version 0.1.0 | Architecture and Engineering Specification
+> Version 0.4.0 | Architecture and Engineering Specification
 >
 > Classification: Universal AI-Assisted Project Engineering Framework
 >
@@ -968,3 +968,8 @@ See [Import-First](docs/import-mode.md), [Next Action](core/next-action.md), [UI
 ## v0.3.0 — Engineering Quality Extension
 
 v0.3.0 adds three selectively activated skills: [Code Quality](skills/code-quality/SKILL.md), [UI Design](skills/ui-design/SKILL.md), and [Defensive Security Review](skills/security-review/SKILL.md). These strengthen clean architecture, modern/clean code, user-interface quality, and evidence-based risk review. They do **not** replace P01–P09, the six role contracts, import-first PRD/SRS, the SDD/UI-UX/task-breakdown handoff, or human approval. See [Engineering Quality Contract](core/engineering-quality.md).
+
+<!-- PREZEKC-V040-EXTENSION: DO NOT DUPLICATE -->
+## v0.4.0 — Continuity, Pre-Coding Design, and Multi-Tool CLI
+
+v0.4.0 adds durable continuity templates ([Project Context](templates/project-context.md), [Decisions/ADR](templates/decisions.md), [Verification Log](templates/verification-log.md), [Change Request](templates/change-request.md)), a brownfield [Change and Debugging](skills/change-and-debugging/SKILL.md) skill and [Maintenance Workflow](workflows/maintenance-and-change.md), explicit pre-coding Technology Stack Justification and Mermaid System Flowchart sections in [System Design](templates/system-design.md), and an expanded zero-dependency CLI (`prezekc.py init --target`, `upgrade`, `status`, `check`). These extensions preserve P01–P09, all 15 prior skills (now **16** total), import-first requirements, and human approval boundaries.
