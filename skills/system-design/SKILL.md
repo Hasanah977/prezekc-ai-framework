@@ -25,7 +25,10 @@ established requirements without changing their
 approved meaning or introducing unsupported capabilities.
 
 This skill implements Phase P06 of the PREZEKC AI
-engineering lifecycle.
+engineering lifecycle, grounded in **IEEE 1016** (Software Design
+Descriptions) and **ISO/IEC 25010** (System & Software Quality Models),
+and incorporates a stateless **Fresh-Eyes Review (Elephant–Goldfish)**
+check prior to owner architecture approval.
 
 System design is a controlled engineering activity,
 not an unrestricted architecture-generation task.

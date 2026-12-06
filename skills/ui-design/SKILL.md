@@ -1,53 +1,45 @@
 ---
 name: ui-design
 description: >
-  Design and review visual UI quality for web and mobile applications,
-  preserving approved UI/UX flows, existing design systems, accessibility,
-  responsive behavior, and testable interaction states. Use when visual
-  styling, components, layouts, or usability quality are in scope.
+  Design and review visual UI quality, anti-AI-slop styling, field-tested UX
+  ergonomics, human microcopy, and WCAG 2.2 accessibility for web and mobile
+  applications while preserving approved UI/UX flows and user design references.
 version: 0.3.0
+updated: 0.5.0
 category: system-design
 ---
 
-# UI Design & Experience Quality
+# UI Design, Anti-Slop Aesthetics & Field-Tested UX Quality
 
 ## Purpose
 
-Create and review purposeful, coherent, accessible interfaces **without overriding approved visual references or inventing features**. This skill complements [`ui-ux-flow`](../ui-ux-flow/SKILL.md): the latter defines interactions; this skill defines visual and component execution.
+Create and review purposeful, accessible, human-centered interfaces **without overriding approved visual references, generating generic "AI slop", or inventing features**. This skill consolidates visual direction, interaction ergonomics, microcopy, and heuristic/WCAG review in coordination with [`ui-ux-flow`](../ui-ux-flow/SKILL.md).
+
+**Standards Grounding:** WCAG 2.2 (AA contrast, focus, target size), Nielsen Usability Heuristics, and platform-native HIG / Material guidelines where applicable.
 
 ## Activate When
 
-- The task changes layouts, styles, components, responsiveness, or interface polish.
-- Visual inconsistency or generic, repetitive AI-generated design must be reviewed.
-- The user asks to match a screenshot, Figma reference, or existing design system.
+- The task creates or modifies screens, layouts, styles, forms, components, microcopy, or responsive polish.
+- Generic, repetitive AI-generated UI ("AI slop") must be refined into a coherent visual hierarchy.
+- The user provides (or needs to establish) a screenshot, Figma mockup, or brand token system.
 
 Do not activate for backend-only work.
 
-## Required Inputs
+## Pre-Implementation Reference Gate (Mandatory)
 
-- Approved PRD/SRS and UI/UX flow **when available and applicable**; otherwise state that the work is a draft.
-- Existing brand guidelines, screenshot references, component library, and responsive targets.
-- Accessibility expectations and relevant device/platform constraints.
+1. **Check approved UI references first:** If the project has no approved UI design or reference yet, ask the owner before coding UI: whether they have a screenshot/Figma/example to follow, or want **one** tailored design recommendation.
+2. **When a reference image is provided:** Inspect layout, color tokens, typography, spacing, and components; summarize observed structure vs unseen states without guessing; keep visual fidelity while adapting responsively.
+3. **Anti-AI-Slop Discipline:** Avoid unrequested neon/purple gradients, decorative clutter, inconsistent border radii, placeholder *"Lorem ipsum"* copy, or generic dashboard cards unrelated to domain data.
 
-## Workflow
+## Field-Tested UX & Microcopy Checklist
 
-1. **Inspect first:** identify existing tokens, components, UI references, and states. Never silently replace established styling.
-2. **Clarify intent:** document information hierarchy, density, contrast, typography, and interaction priorities. Avoid arbitrary trendy patterns.
-3. **Specify reusable components:** states (default, hover where relevant, focus, disabled, loading, error, success), variants, and responsibilities.
-4. **Respect requirements:** screen content, role permissions, form behavior, validation, and journeys trace to approved inputs.
-5. **Implement incrementally:** limit changes to authorized screens; retain original text, data, and behavior unless explicitly changed.
-6. **Review device behavior:** test actual relevant viewport sizes and device orientations; do not claim responsiveness from CSS inspection alone.
-7. **Review accessibility:** semantic structure, accessible names, contrast, focus order, keyboard interaction where applicable, scalable text, and reduced motion.
-8. **Verify visually:** use screenshots or user/device review when tools permit; otherwise mark visual checks `NOT_RUN`.
-9. **Report:** include deviations, evidence, unresolved choices, and one recommended next step. Use [`next-action`](../../core/next-action.md).
-
-## Do Not
-
-- Force one aesthetic template on every product.
-- Change approved UI/UX without a change decision.
-- Claim WCAG compliance without sufficient evidence.
-- Add decorative animations at the cost of usability or performance.
+1. **Form Input Preservation:** Never clear user-entered form values (email, ID numbers, long inputs) on failed login or validation errors.
+2. **Credential & Document Ergonomics:** Provide a clear *Show/Hide Password* toggle with comfortable hit area (`>= 48x48px` on touch targets), self-service password update where relevant, and **reuse already uploaded profile documents/assets** rather than forcing repetitive re-uploads.
+3. **Human Microcopy (`ux-copy`):** Write concise, actionable button labels, empty states, confirmation prompts, and error recovery messages — never expose raw stack traces or vague *"Error occurred"* strings.
+4. **Complete Interaction States & Reactive Updates:** Cover `default`, `loading`, `empty`, `error`, `success`, `disabled`, and `confirmation` states; refresh visible state automatically after mutations without requiring manual browser reload (`F5`).
+5. **Accessibility & Live Verification:** Check semantic landmarks, keyboard focus order, contrast, text scaling, and viewport responsiveness. Verify in a live browser (`browser` subagent or authorized `chrome-devtools-mcp`) or emulator when available; otherwise record visual/runtime checks honestly as `NOT_RUN`.
+6. **Truth-in-UI:** Never render compliance badges, verified seals, or live status indicators for features that are not yet implemented and verified.
 
 ## Output
 
-Use [`templates/ui-design-review.md`](../../templates/ui-design-review.md). Record source references, component inventory, states, viewport coverage, accessibility findings, evidence, and owner decisions.
+Use [`templates/ui-design-review.md`](../../templates/ui-design-review.md). Record references, component states, ergonomics/microcopy checks, viewport/WCAG evidence, and owner decisions.

@@ -21,17 +21,23 @@ SOURCE_DIRS = ('agents', 'core', 'rules', 'skills', 'templates', 'workflows', 't
 SOURCE_FILES = ('AGENTS.md', 'FRAMEWORK.md', 'README.md', 'CHANGELOG.md')
 IGNORE_PATTERNS = shutil.ignore_patterns('__pycache__', '.pytest_cache', 'build', '*.pyc')
 
-ROUTING_BODY = '''# PREZEKC — Project Agent Entry Point (v0.4.0)
+ROUTING_BODY = '''# Prezekc — Project Agent Entry Point (v0.5.0 · Effective: 2026-12-06)
 
-This project uses PREZEKC as its engineering operating framework.
+This project uses the **Prezekc** working model (`PREZEKC AI Framework v0.5.0`).
+
+## Identity Stamp & Boundaries
+
+- **Open every task response with:** `> 🛡️ **Prezekc Working Model v0.5.0** *(Effective: 2026-12-06)*`
+- **Close every task response with:** `> ⚡ **Prezekc v0.5.0** *(Berlaku: 2026-12-06)* · **Ringkasan:** <hasil> · **Verifikasi:** <PASS/PARTIAL/FAIL/BLOCKED/NOT_RUN>`
+- **Three-Tier Authority:** Autonomous internal edits/checks (`Tier 1`); owner review on PRD/SRS/SDD/UI direction (`Tier 2`); hard stop requiring explicit owner authorization before production deploy, breaking contracts, destructive DB/git ops, or external data exposure (`Tier 3`).
 
 ## Start of Session
 
-1. Run `python .prezekc/framework/tools/prezekc.py status --project .` (or read `project-context.md` and `decisions.md`) before scanning the whole repository.
-2. Read `.prezekc/framework/AGENTS.md` for authoritative operating rules.
-3. Load only the role and `SKILL.md` needed for the active task.
+1. Run `python .prezekc/framework/tools/prezekc.py status --project .` (or read `project-context.md`, `decisions.md`, and `claude/STATUS.md` if present) before scanning the whole repository.
+2. Read `.prezekc/framework/AGENTS.md` for authoritative operating rules, cognitive model tiering, and Truth-in-System parity.
+3. Load only the role and `SKILL.md` needed for the active task; run a stateless **Fresh-Eyes Review** before major baseline approvals.
 4. Reuse approved PRD, SRS, SDD, and UI/UX Flow artifacts; never regenerate or overwrite them without owner permission.
-5. Never fabricate approvals, test results, stakeholder evidence, or project progress.
+5. Never fabricate approvals, test results, stakeholder evidence, compliance badges, or project progress.
 6. Do not modify `.prezekc/framework/` during ordinary application work.
 
 ## Compact Skill Routing
@@ -69,6 +75,7 @@ TRACKED_RECORDS = (
     ('tasks', ('tasks.md',)),
     ('verification-log', ('verification-log.md',)),
     ('change-request', ('change-request.md',)),
+    ('pico-status', ('STATUS.md',)),
     ('prd', ('prd.md', 'PRD.md')),
     ('srs', ('srs.md', 'SRS.md')),
     ('rtm', ('rtm.md', 'requirement-traceability-matrix.md')),
@@ -172,7 +179,7 @@ def upgrade(project: Path, source: Path) -> int:
 
 
 def _find_record(project: Path, filenames: tuple[str, ...]) -> Path | None:
-    search_dirs = [project, project / 'docs', project / 'specs', project / '.prezekc']
+    search_dirs = [project, project / 'docs', project / 'specs', project / '.prezekc', project / 'claude']
     for directory in search_dirs:
         if not directory.is_dir():
             continue

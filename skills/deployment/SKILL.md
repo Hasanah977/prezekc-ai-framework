@@ -56,17 +56,16 @@ be established.
 
 ## Procedure
 
-### 1. Review Release Readiness
+### 1. Review Release Readiness (Pre-Flight Gate)
 
 Evaluate:
 
-- Verification results.
-- Open defects.
-- Security findings.
-- Dependency risks.
-- Data migration requirements.
-- Infrastructure compatibility.
-- Rollback feasibility.
+- Verification results (`PASS` / `PARTIAL` / `NOT_RUN` / `BLOCKED`).
+- Zero default/demo credentials or exposed secrets in tracked configs.
+- **Truth-in-System check:** zero unbacked compliance, signature, or security badges in UI/docs.
+- Server-agnostic sensitive-path blocking (`.env`, `.git`, `.prezekc/`, `claude/`, `config/`).
+- Open defects, security findings, and dependency risks.
+- Data migration requirements, backup coverage, and rollback feasibility.
 - Monitoring readiness.
 
 Block the release when mandatory acceptance conditions
@@ -116,8 +115,12 @@ Confirm:
 - Relevant build verification.
 - Signing requirements where applicable.
 
-Record artifact checksums or immutable identifiers
-when supported by the delivery platform.
+Record artifact checksums (e.g., `SHA-256`) or immutable identifiers
+when supported by the delivery platform, and assemble a **One-Gate
+Recoverable Release Package** (pre-flight checklist, automated code + DB
+backup step, idempotent deploy procedure, explicit rollback procedure,
+and post-deploy `403/404` sensitive-path verification) before requesting
+final `OWNER_APPROVED` execution authorization.
 
 ### 5. Establish Rollback or Recovery
 

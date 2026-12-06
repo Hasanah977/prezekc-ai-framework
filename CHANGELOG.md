@@ -125,3 +125,27 @@ CI confirmation for the final release commit must be recorded before publication
 
 ### Inspiration Note
 - Session-start snapshot, compact routing table, unified folded checks, and non-invasive upgrade concepts were informed by public documentation of [INK-Q/agy-fast](https://github.com/INK-Q/agy-fast). All code and documentation in PREZEKC were independently authored in Python stdlib and Markdown.
+
+## [0.5.0] - 2026-12-06
+
+**Working Model Name:** `Prezekc` · **Effective Date:** `2026-12-06`
+
+### Added
+- **Formalized `Prezekc` Working Model Identity Protocol:** Mandatory opening banner (`Prezekc Working Model v0.5.0`) and closing summary with verification state, active version, and effective date (`2026-12-06`), plus conditional PICO v4.3 cross-agent bridge (`claude/STATUS.md` detection in `prezekc.py status`).
+- **Cognitive Model Tiering & Sunset Guard:** Operational guidance for routing tasks across Deep/Architect (e.g., *Gemini 4 Carbon* / *Opus*), Daily Builder (e.g., *Gemini 4 Neon* / *Sonnet*), and Fast/Verifier (e.g., *Gemini 4 Hydrogen / Flash*) tiers while prohibiting hardcoded retired model IDs.
+- **Elephant–Goldfish Review Pattern:** Explicit separation between the long-context author session (*Elephant*) and stateless read-only *Fresh-Eyes Review* (*Goldfish*) prior to baseline and release approvals.
+- **Ready-to-use Master Prompt:** Added `docs/master-prompt.md` for `Prezekc v0.5.0`.
+- **Automated regression suite:** Added `tests/test_v050_features.py`.
+
+### Enhanced
+- **Three-Tier Authority & Truth-in-System (`AGENTS.md`, `core/verification.md`):** Clear `Zero-Friction` vs `Baseline-Gated` vs `Hard-Stop` boundaries, plus mandatory Claim–Code Parity prohibiting unbacked compliance/security badges in UI or docs.
+- **Field-Tested UX, Anti-Slop & Live Browser Verification (`skills/ui-design`, `templates/ui-design-review.md`):** Consolidated form input preservation on error, password/document reuse ergonomics (`>= 48x48px` targets), human microcopy (`ux-copy`), WCAG 2.2 checks, and runtime browser inspection (`browser` subagent / `chrome-devtools-mcp`) without splitting into redundant UI micro-skills.
+- **Standards-Grounded Security & One-Gate Deployment (`skills/security-review`, `skills/deployment`, `skills/prd-to-srs`, `skills/system-design`):** Grounded in IEEE 29148, IEEE 1016, ISO/IEC 25010, WCAG 2.2, OWASP ASVS/Top 10/MCP Security, and UU PDP/GDPR principles; added Apache/Nginx path blocking, Anti-IDOR gated uploads, webhook HMAC/`Idempotency-Key` checks, and `preflight + backup + rollback` release preparation.
+
+### Removed / Cleaned Up
+- Removed obsolete untracked v0.3.0 patcher leftovers (`apply_update.py`, `PACKAGE-INSTRUCTIONS.md`, `README-SECTION.md`, `EXAMPLE-QUALITY-REPORT.json`) and superseded `docs/v0.3.0-release-notes.md`.
+- Relocated root `ACCEPTANCE-README.md` to `examples/acceptance/README.md` to keep repository root clean.
+- Replaced obsolete `v0.1.0` "not yet implemented" statements in `FRAMEWORK.md` that contradicted active `tools/` validators.
+
+### Inspiration & Attribution
+- Informed by comparative study of [ipalalloi/model-kerja-ai](https://github.com/ipalalloi/model-kerja-ai) (PiGO v14.2, PICO v4.3, PIOM-SDCM v0.9), [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model), [cbrock84/headcount](https://github.com/cbrock84/headcount), [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp), and modern UI/UX anti-slop practices. All Prezekc specifications and Python stdlib tools remain independently authored and technology-agnostic.

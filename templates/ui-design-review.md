@@ -1,33 +1,36 @@
-# UI Design Review
+# UI Design, Ergonomics & Accessibility Review
 
 - Project / task ID:
-- Status: DRAFT / REVIEW / APPROVED (owner only)
+- Status: `DRAFT` / `IN_REVIEW` / `APPROVED` (owner only)
 - Reviewer and date:
 - Approved UI/UX flow / SRS references:
-- Existing design references (screenshots, Figma, brand tokens):
+- Visual references (user screenshots, Figma, brand tokens):
 
-## Scope & Design Direction
+## 1. Scope & Anti-Slop Visual Direction
 
 - Screens/components in scope:
 - Preserve without change:
-- Visual hierarchy and component rules:
+- Typography, color hierarchy, and spacing rules:
 
-## Interaction State Matrix
+## 2. Interaction State Matrix
 
-| Screen/component | Default | Loading | Empty | Error | Success | Disabled | Other |
-|---|---|---|---|---|---|---|---|
-| Example | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
+| Screen / Component | Default | Loading | Empty | Error (Input Preserved) | Success (Reactive Update) | Disabled |
+|---|---|---|---|---|---|---|
+| Example | TBD | TBD | TBD | TBD | TBD | TBD |
 
-## Device & Accessibility Review
+## 3. Field-Tested UX, Microcopy & WCAG 2.2 Review
 
-| Check | Device / tool / evidence | Result (PASS/FAIL/NOT_RUN/BLOCKED) | Notes |
+| Check | Tool / Method / Evidence | Result (`PASS`/`FAIL`/`NOT_RUN`/`BLOCKED`) | Notes |
 |---|---|---|---|
-| Relevant viewports | | NOT_RUN | |
-| Focus & keyboard, if applicable | | NOT_RUN | |
-| Accessible names, semantic structure | | NOT_RUN | |
-| Contrast and text scaling | | NOT_RUN | |
+| Form input preserved on error | | `NOT_RUN` | |
+| Password toggle & `>= 48x48px` touch targets | | `NOT_RUN` | |
+| Clear human microcopy (no *Lorem ipsum* / raw errors) | | `NOT_RUN` | |
+| Relevant viewports (mobile / tablet / desktop) | | `NOT_RUN` | |
+| Keyboard focus, ARIA names & semantic landmarks | | `NOT_RUN` | |
+| WCAG 2.2 contrast & text scaling | | `NOT_RUN` | |
+| Live browser / device runtime verification | | `NOT_RUN` | |
 
-## Findings, Owner Decisions & Next Step
+## 4. Findings, Owner Decisions & Next Step
 
 - Findings with screen / file evidence:
 - Outstanding risks:

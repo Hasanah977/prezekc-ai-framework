@@ -494,7 +494,7 @@ the work performed and its limitations.
 - [Governance Protocol](governance.md)
 - [Workflow Protocol](workflow.md)
 
-**PREZEKC AI Verification and Quality Protocol — v0.1.0**
+**Prezekc Verification and Quality Protocol — v0.5.0 (Effective: 2026-12-06)**
 
 <!-- PREZEKC-V020-EXTENSION: DO NOT DUPLICATE -->
 ## v0.2.0 — Artifact-Specific Quality and Handoff Gates
@@ -511,3 +511,10 @@ Use the evidence semantics in [Task Execution Contract](task-execution.md) and t
 ## v0.3.0 — Evidence-Based Engineering Quality
 
 For relevant changes, review architecture boundaries, code readability and stack compatibility, UI state/accessibility/responsiveness, defensive security concerns, and regression tests. Every executed check must name the command/tool and actual result (`PASS`, `FAIL`, `NOT_RUN`, `BLOCKED`); do not invent confidence percentages or `PASS` statuses. A validator may check **report structure** using [`quality_gate.py`](../tools/quality_gate.py), but it does not audit real code, certify security, or replace human review. See [Engineering Quality Contract](engineering-quality.md).
+
+<!-- PREZEKC-V050-EXTENSION: DO NOT DUPLICATE -->
+## v0.5.0 — Fresh-Eyes Review, Live Browser Inspection & Truth-in-System
+
+1. **Elephant–Goldfish Review Pass:** Before requesting owner approval on major specifications (`PRD`, `SRS`, `SDD`) or production release candidates, perform an isolated read-only review pass (using a stateless `research` subagent where supported, or an explicit cold audit against acceptance criteria) so conversational bias does not hide missing assumptions or scope drift.
+2. **Live Runtime & Browser Verification:** For web UI tasks, static CSS/JSX inspection is insufficient to claim runtime visual or interactive `PASS`. When a built-in `browser` subagent or authorized `chrome-devtools-mcp` session is available, verify console/network errors, form error input preservation, responsive viewports, ≥ `48x48px` touch targets, and `403/404` protection on sensitive paths. Never attach browser automation to personal or production-authenticated sessions without explicit owner consent; when unavailable, report `NOT_RUN`.
+3. **Truth-in-System (Claim–Code Parity):** Fail verification (`FAIL`) if UI screens, exported PDFs, or docs claim security certifications, digital signatures, encryption, or external integrations whose backing code is stubbed, inactive, or unverified.

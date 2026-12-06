@@ -1,11 +1,11 @@
 
-# PREZEKC AI — Framework Architecture
+# Prezekc — Framework Architecture & Working Model
 
-> Version 0.4.0 | Architecture and Engineering Specification
+> Version 0.5.0 | Effective Date: 2026-12-06 | Architecture and Engineering Specification
 >
-> Classification: Universal AI-Assisted Project Engineering Framework
+> Classification: Universal AI-Assisted Software Engineering Working Model (`Prezekc`)
 >
-> Status: Initial Specification
+> Status: Active Specification (v0.5.0)
 
 PREZEKC AI defines a requirements-driven operating framework for AI-assisted system analysis, research, software engineering, and project delivery.
 
@@ -112,11 +112,9 @@ PREZEKC AI separates project authority, execution coordination, engineering capa
 +----------------------------------------------------------+
 ```
 
-This is the intended logical architecture.
+This is the active logical architecture of **Prezekc v0.5.0**.
 
-In version 0.1.0, the architecture is represented through Markdown-based specifications and operating contracts.
-
-A standalone orchestration runtime, executable agent engine, and automated validation pipeline have not yet been implemented.
+Governance, roles, 16 modular skills, 16 controlled templates, and 5 zero-dependency Python CLI validators/utilities (`tools/`) are implemented in this repository. Execution is performed by a compatible AI coding assistant under human authority rather than an autonomous background daemon.
 
 ---
 
@@ -894,34 +892,22 @@ Documentation must accurately distinguish implemented components from planned ca
 
 ---
 
-## 14. Implementation Boundaries
+## 14. Implementation Boundaries (v0.5.0)
 
-The initial PREZEKC AI release establishes the framework specification and operating model.
+Prezekc separates implemented repository capabilities from explicit non-goals so assistants never misrepresent what the framework does.
 
-### 14.1 Defined in v0.1.0
+### 14.1 Implemented in v0.5.0
 
-- Framework architecture.
-- Governance boundaries.
-- Engineering lifecycle.
-- Requirements transformation contract.
-- Agent responsibility model.
-- Verification principles.
-- Project artifact conventions.
+- **Working Model & Governance (`Prezekc v0.5.0`, Eff: `2026-12-06`):** Three-tier authority boundaries, mandatory Prezekc header/footer identity stamp, cognitive model tiering (`Carbon` / `Neon` / `Hydrogen` or equivalent provider tiers) with sunset guard, Elephant–Goldfish fresh-eyes review loop, and Truth-in-System parity.
+- **Lifecycle & 16 Modular Skills (`P01–P09`):** Discovery, comparative study, requirements (`PRD`, `SRS`, `RTM`), pre-coding `SDD` (stack rationale `ADR-*` + Mermaid system flowchart) + `UI/UX Flow` + `Task Breakdown`, web/mobile development, anti-slop & field-tested `ui-design`, standards-grounded `security-review` (OWASP ASVS/MCP + privacy), `code-quality`, `testing`, brownfield `change-and-debugging` (`CHG-*`), and one-gate recoverable `deployment`.
+- **Continuity & Interoperability:** `project-context.md`, `decisions.md`, `verification-log.md`, `change-request.md`, multi-assistant adapters (`AGENTS.md`, `CLAUDE.md`, Cursor, Copilot), and optional `claude/STATUS.md` PICO v4.3 bridge awareness.
+- **Zero-Dependency Python Tooling (`tools/`):** `prezekc.py` (`init`, `upgrade`, `status`, `check`), `validate_framework.py`, `extract_requirements.py`, `validate_requirements.py`, `quality_gate.py`, plus GitHub Actions CI validation.
 
-### 14.2 Planned Capabilities
+### 14.2 Explicit Non-Goals
 
-- Executable workflow orchestration.
-- Reusable operational agent definitions.
-- PRD and SRS generation skills.
-- Automated requirement extraction.
-- PRD-to-SRS transformation tooling.
-- Requirement traceability validation.
-- System design generation workflows.
-- Web and mobile development integrations.
-- Automated quality gates.
-- Multi-project framework evaluation.
-
-Planned capabilities must not be represented as operational until implemented and verified.
+- Not an autonomous agent daemon, hosted cloud service, or replacement for human engineering authority.
+- Not an intrusive offensive security scanner or bundled Node.js MCP binary (compatible sidecars such as `chrome-devtools-mcp` or `agy-fast` may be used alongside Prezekc under owner authorization).
+- Does not certify legal compliance, security immunity, or bug-free execution from static templates alone.
 
 ---
 
@@ -953,7 +939,7 @@ The presence of framework documentation alone does not establish operational con
 
 ---
 
-**PREZEKC AI Framework — Architecture Specification v0.1.0**
+**Prezekc — Architecture Specification v0.5.0 (Effective: 2026-12-06)**
 
 <!-- PREZEKC-V020-EXTENSION: DO NOT DUPLICATE -->
 ## v0.2.0 Operating Extension — Lightweight Agentic Engineering
@@ -973,3 +959,12 @@ v0.3.0 adds three selectively activated skills: [Code Quality](skills/code-quali
 ## v0.4.0 — Continuity, Pre-Coding Design, and Multi-Tool CLI
 
 v0.4.0 adds durable continuity templates ([Project Context](templates/project-context.md), [Decisions/ADR](templates/decisions.md), [Verification Log](templates/verification-log.md), [Change Request](templates/change-request.md)), a brownfield [Change and Debugging](skills/change-and-debugging/SKILL.md) skill and [Maintenance Workflow](workflows/maintenance-and-change.md), explicit pre-coding Technology Stack Justification and Mermaid System Flowchart sections in [System Design](templates/system-design.md), and an expanded zero-dependency CLI (`prezekc.py init --target`, `upgrade`, `status`, `check`). These extensions preserve P01–P09, all 15 prior skills (now **16** total), import-first requirements, and human approval boundaries.
+
+<!-- PREZEKC-V050-EXTENSION: DO NOT DUPLICATE -->
+## v0.5.0 — Modern AI Working Model (`Prezekc`), Fresh-Eyes Review & Standards Grounding
+
+v0.5.0 formalizes the **Prezekc** working model (`Effective: 2026-12-06`), integrating:
+- **Elephant–Goldfish Verification:** separating long-context specification/code authoring from stateless read-only review passes.
+- **Cognitive Model Tiering & Sunset Guard:** matching reasoning cost to task complexity while preventing hardcoded retired model IDs.
+- **Field-Tested UX, Anti-Slop & Live Browser Verification:** consolidating form input preservation, password/document ergonomics, human microcopy, WCAG 2.2 checks, and runtime browser inspection (`browser` subagent / `chrome-devtools-mcp`).
+- **Standards-Grounded Security & One-Gate Recoverable Deployment:** OWASP ASVS/Top 10/MCP security auditing, privacy/UU PDP boundaries, server-agnostic sensitive-path protection, Truth-in-System parity, and recoverable `preflight + backup + rollback` release preparation.

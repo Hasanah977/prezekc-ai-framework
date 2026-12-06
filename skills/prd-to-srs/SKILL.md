@@ -22,7 +22,9 @@ Preserve product intent while defining observable
 system behavior, constraints, interfaces, validation,
 and acceptance criteria.
 
-This skill implements Phase P05 of the PREZEKC AI lifecycle.
+This skill implements Phase P05 of the PREZEKC AI lifecycle,
+grounded in **IEEE 29148** (Systems and Software Engineering —
+Requirements Engineering) and **ISO/IEC 25010** (Quality Models).
 
 Transformation is controlled requirements decomposition,
 not unrestricted rewriting.
