@@ -2,7 +2,7 @@
 """PREZEKC project CLI (init, upgrade, status, check). Python standard library only.
 
 Usage:
-  python tools/prezekc.py init --project PATH [--target agents|claude|cursor|copilot|all]
+  python tools/prezekc.py init --project PATH [--target agents|claude|cursor|copilot|all] [--mode full|spec-fast]
   python tools/prezekc.py upgrade --project PATH
   python tools/prezekc.py status --project PATH [--max-bytes 1500]
   python tools/prezekc.py check [--project PATH] [--strict] [--quality-report PATH]
@@ -21,22 +21,22 @@ SOURCE_DIRS = ('agents', 'core', 'rules', 'skills', 'templates', 'workflows', 't
 SOURCE_FILES = ('AGENTS.md', 'FRAMEWORK.md', 'README.md', 'CHANGELOG.md')
 IGNORE_PATTERNS = shutil.ignore_patterns('__pycache__', '.pytest_cache', 'build', '*.pyc')
 
-ROUTING_BODY = '''# Prezekc — Project Agent Entry Point (v0.5.0 · Effective: 2026-12-06)
+ROUTING_BODY = '''# Prezekc — Project Agent Entry Point (v0.6.0 · Effective: 2026-12-11)
 
-This project uses the **Prezekc** working model (`PREZEKC AI Framework v0.5.0`).
+This project uses the **Prezekc** working model (`PREZEKC AI Framework v0.6.0`).
 
 ## Identity Stamp & Boundaries
 
-- **Open every task response with:** `> 🛡️ **Prezekc Working Model v0.5.0** *(Effective: 2026-12-06)*`
-- **Close every task response with:** `> ⚡ **Prezekc v0.5.0** *(Berlaku: 2026-12-06)* · **Ringkasan:** <hasil> · **Verifikasi:** <PASS/PARTIAL/FAIL/BLOCKED/NOT_RUN>`
-- **Three-Tier Authority:** Autonomous internal edits/checks (`Tier 1`); owner review on PRD/SRS/SDD/UI direction (`Tier 2`); hard stop requiring explicit owner authorization before production deploy, breaking contracts, destructive DB/git ops, or external data exposure (`Tier 3`).
+- **Open every task response with:** `> 🛡️ **Prezekc Working Model v0.6.0** *(Berlaku: 2026-12-11)*`
+- **Close every task response with:** `> ⚡ **Prezekc v0.6.0** *(Berlaku: 2026-12-11)* · **Ringkasan:** <hasil> · **Verifikasi:** <PASS/PARTIAL/FAIL/BLOCKED/NOT_RUN>`
+- **Three-Tier Authority:** Autonomous internal edits/checks (`Tier 1`); owner review on `Clarify`, `PRD`/`SRS`/`spec.md`, `SDD`/`plan.md` (+ `Pre-Code Analyze`), and UI direction (`Tier 2`); hard stop requiring explicit owner authorization before production deploy, breaking contracts, destructive DB/git ops, or external data exposure (`Tier 3`).
 
 ## Start of Session
 
-1. Run `python .prezekc/framework/tools/prezekc.py status --project .` (or read `project-context.md`, `decisions.md`, and `claude/STATUS.md` if present) before scanning the whole repository.
-2. Read `.prezekc/framework/AGENTS.md` for authoritative operating rules, cognitive model tiering, and Truth-in-System parity.
-3. Load only the role and `SKILL.md` needed for the active task; run a stateless **Fresh-Eyes Review** before major baseline approvals.
-4. Reuse approved PRD, SRS, SDD, and UI/UX Flow artifacts; never regenerate or overwrite them without owner permission.
+1. Run `python .prezekc/framework/tools/prezekc.py status --project .` (or read `project-context.md`, `constitution.md`, `decisions.md`, and `claude/STATUS.md` if present) before scanning the whole repository.
+2. Read `.prezekc/framework/AGENTS.md` for authoritative operating rules, Dual-Track workflow (`Full P01–P09` vs `Spec-Fast`), cognitive model tiering, and Truth-in-System parity.
+3. Load only the role and `SKILL.md` needed for the active task; run **Clarify Gate** before design and stateless **Pre-Code Analyze (Fresh-Eyes Review)** before coding.
+4. Reuse approved PRD, SRS, SDD, `spec.md`, `plan.md`, and UI/UX Flow artifacts; never regenerate or overwrite them without owner permission.
 5. Never fabricate approvals, test results, stakeholder evidence, compliance badges, or project progress.
 6. Do not modify `.prezekc/framework/` during ordinary application work.
 
@@ -44,13 +44,15 @@ This project uses the **Prezekc** working model (`PREZEKC AI Framework v0.5.0`).
 
 | Active Task | Load Skill / Workflow | Key Records |
 |---|---|---|
-| Discovery / Requirements (`P01-P04`) | `system-analysis`, `comparative-study`, `requirement-analysis`, `prd-generation` | `project-context.md`, `prd.md` |
-| SRS & Traceability (`P05`) | `prd-to-srs` | Approved `prd.md`, `srs.md`, `rtm.md` |
-| Architecture, Stack & Flowchart (`P06`) | `system-design`, `ui-ux-flow`, `task-breakdown` | `system-design.md`, `decisions.md`, `tasks.md` |
-| Implementation (`P07`) | `web-development` / `mobile-development` + `code-quality` | Approved `system-design.md`, `tasks.md` |
-| UI / Security / Testing (`P08`) | `ui-design`, `security-review`, `testing` | `verification-log.md` |
+| Fast MVP / Solo Track (`Spec-Fast`) | `workflows/spec-fast.md` + `Clarify` & `Analyze` gates | `constitution.md`, `spec.md`, `plan.md`, `tasks.md` |
+| Discovery, Governance & Risk (`P01–P04`) | `system-analysis`, `governance-and-risk`, `comparative-study`, `requirement-analysis`, `prd-generation` | `project-context.md`, `risk-register.md`, `prd.md` |
+| SRS & Traceability (`P05`) | `prd-to-srs` + `Clarify Gate` | Approved `prd.md`, `srs.md`, `rtm.md` |
+| Architecture, Stack & Flowchart (`P06`) | `system-design`, `ui-ux-flow`, `task-breakdown` + `Pre-Code Analyze Gate` | `system-design.md`, `decisions.md`, `tasks.md` |
+| Personal Data (PII) / UU PDP / Audit Trail | `pdp-compliance-and-audit` *(on-demand only when PII exists)* | `pdp-audit-checklist.md` |
+| Implementation (`P07`) | `web-development` / `mobile-development` + `code-quality` + `ui-design` | Approved `system-design.md` / `plan.md`, `tasks.md` |
+| UI / Security / Usability / Testing (`P08`) | `ui-design`, `security-review`, `testing` | `verification-log.md`, `risk-register.md` |
 | Bugfix / Change Request (`CHG-*`) | `change-and-debugging` + `workflows/maintenance-and-change.md` | `change-request.md`, `decisions.md`, `verification-log.md` |
-| Release (`P09`) | `deployment` | `verification-log.md` + Owner release approval |
+| Release (`P09`) | `deployment` (One-Gate Recoverable Release) | `verification-log.md` + Owner release approval |
 
 After meaningful task completion, report completed work, actual verification evidence (`PASS`/`FAIL`/`NOT_RUN`/`BLOCKED`), limitations, one recommended next action, and a decision question.
 '''
@@ -70,8 +72,13 @@ TARGET_PATHS: dict[str, tuple[Path, str]] = {
 }
 
 TRACKED_RECORDS = (
+    ('constitution', ('constitution.md',)),
+    ('spec', ('spec.md',)),
+    ('plan', ('plan.md',)),
     ('project-context', ('project-context.md',)),
     ('decisions', ('decisions.md',)),
+    ('risk-register', ('risk-register.md',)),
+    ('pdp-checklist', ('pdp-audit-checklist.md',)),
     ('tasks', ('tasks.md',)),
     ('verification-log', ('verification-log.md',)),
     ('change-request', ('change-request.md',)),
@@ -118,7 +125,7 @@ def _write_targets(project: Path, target: str) -> None:
             print(f'CREATED: {rel_path.as_posix()}')
 
 
-def init(project: Path, source: Path, target: str = 'agents') -> int:
+def init(project: Path, source: Path, target: str = 'agents', mode: str = 'full') -> int:
     project = project.resolve()
     source = source.resolve()
     error = _validate_paths(project, source)
@@ -137,7 +144,15 @@ def init(project: Path, source: Path, target: str = 'agents') -> int:
         print(f'ERROR: Bootstrap failed: {exc}', file=sys.stderr)
         return 2
     _write_targets(project, target)
-    print(f'INSTALLED: {destination}')
+    if mode == 'spec-fast':
+        constitution = project / 'constitution.md'
+        template = source / 'templates' / 'constitution.md'
+        if constitution.exists():
+            print('NOTICE: Existing constitution.md preserved.')
+        elif template.is_file():
+            shutil.copy2(template, constitution)
+            print('CREATED: constitution.md (Spec-Fast Mode starter)')
+    print(f'INSTALLED: {destination} (mode={mode})')
     print('NEXT: Run `python .prezekc/framework/tools/prezekc.py status --project .` and open your project folder.')
     return 0
 
@@ -235,12 +250,13 @@ def status(project: Path, max_bytes: int = 1500) -> int:
         f'mode: {mode} | git: {_git_summary(project)}',
     ]
 
+    found_labels: set[str] = set()
     found_records: list[str] = []
-    missing_core: list[str] = []
     active_phase = 'UNSPECIFIED'
     for label, names in TRACKED_RECORDS:
         hit = _find_record(project, names)
         if hit:
+            found_labels.add(label)
             rel = hit.relative_to(project).as_posix()
             doc_status = _extract_field(hit, r'\|\s*Status\s*\|\s*([^|\n]+)\|')
             if label == 'project-context':
@@ -249,10 +265,13 @@ def status(project: Path, max_bytes: int = 1500) -> int:
                     active_phase = phase
             suffix = f' [{doc_status}]' if doc_status else ''
             found_records.append(f'{label}: {rel}{suffix}')
-        elif label in ('project-context', 'decisions', 'prd', 'srs', 'sdd'):
-            missing_core.append(label)
 
-    lines.append(f'phase: {active_phase}')
+    is_spec_fast = bool(found_labels & {'constitution', 'spec', 'plan'}) and not bool(found_labels & {'prd', 'srs', 'sdd'})
+    track = 'spec-fast' if is_spec_fast else 'full'
+    expected_core = ('constitution', 'spec', 'plan', 'tasks') if is_spec_fast else ('project-context', 'decisions', 'prd', 'srs', 'sdd')
+    missing_core = [label for label in expected_core if label not in found_labels]
+
+    lines.append(f'track: {track} | phase: {active_phase}')
     lines.append('records:')
     if found_records:
         for item in found_records:
@@ -363,6 +382,12 @@ def main(argv=None) -> int:
         default='agents',
         help='Assistant entry-point adapter to generate (default: agents)',
     )
+    p_init.add_argument(
+        '--mode',
+        choices=('full', 'spec-fast'),
+        default='full',
+        help='Project workflow track: full (P01-P09) or spec-fast (constitution/spec/plan/tasks)',
+    )
 
     p_upgrade = sub.add_parser('upgrade', help='Non-invasively upgrade .prezekc/framework in an existing project')
     p_upgrade.add_argument('--project', required=True, type=Path, help='Existing project directory with .prezekc/framework')
@@ -379,7 +404,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     source = Path(__file__).resolve().parents[1]
     if args.command == 'init':
-        return init(args.project, source, target=args.target)
+        return init(args.project, source, target=args.target, mode=args.mode)
     if args.command == 'upgrade':
         return upgrade(args.project, source)
     if args.command == 'status':

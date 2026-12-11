@@ -23,6 +23,8 @@ EXPECTED_SKILLS = (
     'security-review',
     'code-quality',
     'change-and-debugging',
+    'pdp-compliance-and-audit',
+    'governance-and-risk',
 )
 EXPECTED_TEMPLATES = (
     'prd.md', 'srs.md', 'requirement-traceability-matrix.md',
@@ -35,6 +37,11 @@ EXPECTED_TEMPLATES = (
     'decisions.md',
     'verification-log.md',
     'change-request.md',
+    'constitution.md',
+    'spec.md',
+    'plan.md',
+    'pdp-audit-checklist.md',
+    'risk-register.md',
 )
 LINK_RE = re.compile(r'(?<!!)\[[^\]\n]+\]\((<[^>]+>|[^)]+)\)')
 HEADING_RE = re.compile(r'^\s{0,3}#{1,6}\s+\S', re.MULTILINE)

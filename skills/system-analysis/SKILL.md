@@ -263,10 +263,11 @@ defined in this skill and report the missing template.
 The report is ready for review only when:
 
 - [ ] The system boundary is identifiable.
-- [ ] Relevant stakeholders and responsibilities are recorded.
-- [ ] Current-state processes are documented.
-- [ ] Significant information flows are identified.
-- [ ] Problems have stable identifiers.
+- [ ] Relevant stakeholders, KPIs, and RACI responsibilities are recorded.
+- [ ] Current-state (`As-Is`) processes are documented alongside key `To-Be` improvement opportunities.
+- [ ] Significant information flows (including whether Personal Data / PII is handled) are identified.
+- [ ] Problems have stable identifiers and root-cause analysis (`5-Whys` / cause-vs-symptom separation).
+- [ ] Proportionate feasibility (`TELOS`: Technical, Economic, Legal/PDP, Operational, Schedule) and initial risks (`templates/risk-register.md`) are noted.
 - [ ] Material findings contain evidence references.
 - [ ] Causes are distinguished from hypotheses.
 - [ ] Constraints and assumptions are explicit.

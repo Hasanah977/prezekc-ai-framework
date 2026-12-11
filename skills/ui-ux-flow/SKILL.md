@@ -38,10 +38,11 @@ If an input is missing, list the gap; do not invent user research or claim desig
 2. **Define entry and exit points.** Record prerequisites, success results, and recovery paths.
 3. **Map navigation.** Describe screens, actions, branches, back behavior, and protected routes.
 4. **Specify each screen.** Define fields, content, validation, control states, permissions, and feedback.
-5. **Cover exceptional states.** Include loading, empty, offline, error, permission denied, confirmation, success, and retry *where applicable*.
-6. **Check accessibility and responsiveness.** Choose relevant accessibility and device considerations rather than assuming universal suitability.
-7. **Coordinate with System Architect.** Align screens with API/data behavior and SDD; flag inconsistencies instead of modifying SRS silently.
-8. **Review with the owner.** Provide a small set of material decisions and request design approval before implementation baseline.
+5. **Design for Zero-Friction & User Delight:** Keep 80% of primary daily workflows reachable in **1–3 clicks**, apply smart defaults and profile asset reuse, use progressive disclosure for advanced options, provide guided onboarding/empty states with a clear first action, and build **Forgiving UX** (clear confirmations for critical actions, Undo/cancel where appropriate, and painless error recovery).
+6. **Cover exceptional states.** Include loading, empty, offline, error (preserving user input), permission denied, confirmation, success, and retry *where applicable*.
+7. **Check accessibility and responsiveness.** Choose relevant accessibility and device considerations rather than assuming universal suitability.
+8. **Coordinate with System Architect.** Align screens with API/data behavior and SDD/plan; flag inconsistencies instead of modifying SRS/spec silently.
+9. **Review with the owner.** Provide a small set of material decisions and request design approval before implementation baseline.
 
 Use diagrams or clickable prototypes only when they materially improve understanding; a text flow may suffice.
 

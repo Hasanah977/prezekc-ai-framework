@@ -1,11 +1,11 @@
 
 # Prezekc — Framework Architecture & Working Model
 
-> Version 0.5.0 | Effective Date: 2026-12-06 | Architecture and Engineering Specification
+> Version 0.6.0 | Effective Date: 2026-12-11 | Architecture and Engineering Specification
 >
 > Classification: Universal AI-Assisted Software Engineering Working Model (`Prezekc`)
 >
-> Status: Active Specification (v0.5.0)
+> Status: Active Specification (v0.6.0)
 
 PREZEKC AI defines a requirements-driven operating framework for AI-assisted system analysis, research, software engineering, and project delivery.
 
@@ -112,9 +112,9 @@ PREZEKC AI separates project authority, execution coordination, engineering capa
 +----------------------------------------------------------+
 ```
 
-This is the active logical architecture of **Prezekc v0.5.0**.
+This is the active logical architecture of **Prezekc v0.6.0**.
 
-Governance, roles, 16 modular skills, 16 controlled templates, and 5 zero-dependency Python CLI validators/utilities (`tools/`) are implemented in this repository. Execution is performed by a compatible AI coding assistant under human authority rather than an autonomous background daemon.
+Governance, 6 roles, 18 modular skills, 21 controlled templates, 5 workflows (including Dual-Track `Full P01–P09` and `Spec-Fast Mode`), and 5 zero-dependency Python CLI validators/utilities (`tools/`) are implemented in this repository. Execution is performed by a compatible AI coding assistant under human authority rather than an autonomous background daemon.
 
 ---
 
@@ -892,16 +892,16 @@ Documentation must accurately distinguish implemented components from planned ca
 
 ---
 
-## 14. Implementation Boundaries (v0.5.0)
+## 14. Implementation Boundaries (v0.6.0)
 
 Prezekc separates implemented repository capabilities from explicit non-goals so assistants never misrepresent what the framework does.
 
-### 14.1 Implemented in v0.5.0
+### 14.1 Implemented in v0.6.0
 
-- **Working Model & Governance (`Prezekc v0.5.0`, Eff: `2026-12-06`):** Three-tier authority boundaries, mandatory Prezekc header/footer identity stamp, cognitive model tiering (`Carbon` / `Neon` / `Hydrogen` or equivalent provider tiers) with sunset guard, Elephant–Goldfish fresh-eyes review loop, and Truth-in-System parity.
-- **Lifecycle & 16 Modular Skills (`P01–P09`):** Discovery, comparative study, requirements (`PRD`, `SRS`, `RTM`), pre-coding `SDD` (stack rationale `ADR-*` + Mermaid system flowchart) + `UI/UX Flow` + `Task Breakdown`, web/mobile development, anti-slop & field-tested `ui-design`, standards-grounded `security-review` (OWASP ASVS/MCP + privacy), `code-quality`, `testing`, brownfield `change-and-debugging` (`CHG-*`), and one-gate recoverable `deployment`.
-- **Continuity & Interoperability:** `project-context.md`, `decisions.md`, `verification-log.md`, `change-request.md`, multi-assistant adapters (`AGENTS.md`, `CLAUDE.md`, Cursor, Copilot), and optional `claude/STATUS.md` PICO v4.3 bridge awareness.
-- **Zero-Dependency Python Tooling (`tools/`):** `prezekc.py` (`init`, `upgrade`, `status`, `check`), `validate_framework.py`, `extract_requirements.py`, `validate_requirements.py`, `quality_gate.py`, plus GitHub Actions CI validation.
+- **Working Model & Governance (`Prezekc v0.6.0`, Eff: `2026-12-11`):** Three-tier authority boundaries, mandatory Prezekc header/footer identity stamp, cognitive model tiering (`Carbon` / `Neon` / `Hydrogen` or equivalent provider tiers) with sunset guard, Elephant–Goldfish fresh-eyes review loop, and Truth-in-System parity.
+- **Dual-Track Lifecycle & 18 Modular Skills (`Full P01–P09` & `Spec-Fast Mode`):** Supports both formal `PRD → SRS/RTM → SDD` and lightweight `constitution.md → spec.md → plan.md → tasks.md` tracks, both protected by mandatory **Clarify** and **Pre-Code Analyze** gates; includes **UU PDP / PP 33/2026 + Audit Trail** (`pdp-compliance-and-audit`), **IT Governance & Risk** (`governance-and-risk` + `risk-register.md`), **User Delight & Field-Tested UX**, standards-grounded security, brownfield maintenance, and one-gate recoverable deployment.
+- **Continuity & Interoperability:** `project-context.md`, `constitution.md`, `decisions.md`, `risk-register.md`, `verification-log.md`, `change-request.md`, multi-assistant adapters (`AGENTS.md`, `CLAUDE.md`, Cursor, Copilot), and optional `claude/STATUS.md` PICO v4.3 bridge awareness.
+- **Zero-Dependency Python Tooling (`tools/`):** `prezekc.py` (`init --mode full|spec-fast`, `upgrade`, `status`, `check`), `validate_framework.py`, `extract_requirements.py`, `validate_requirements.py`, `quality_gate.py`, plus GitHub Actions CI validation.
 
 ### 14.2 Explicit Non-Goals
 
@@ -939,7 +939,7 @@ The presence of framework documentation alone does not establish operational con
 
 ---
 
-**Prezekc — Architecture Specification v0.5.0 (Effective: 2026-12-06)**
+**Prezekc — Architecture Specification v0.6.0 (Effective: 2026-12-11)**
 
 <!-- PREZEKC-V020-EXTENSION: DO NOT DUPLICATE -->
 ## v0.2.0 Operating Extension — Lightweight Agentic Engineering
@@ -968,3 +968,12 @@ v0.5.0 formalizes the **Prezekc** working model (`Effective: 2026-12-06`), integ
 - **Cognitive Model Tiering & Sunset Guard:** matching reasoning cost to task complexity while preventing hardcoded retired model IDs.
 - **Field-Tested UX, Anti-Slop & Live Browser Verification:** consolidating form input preservation, password/document ergonomics, human microcopy, WCAG 2.2 checks, and runtime browser inspection (`browser` subagent / `chrome-devtools-mcp`).
 - **Standards-Grounded Security & One-Gate Recoverable Deployment:** OWASP ASVS/Top 10/MCP security auditing, privacy/UU PDP boundaries, server-agnostic sensitive-path protection, Truth-in-System parity, and recoverable `preflight + backup + rollback` release preparation.
+
+<!-- PREZEKC-V060-EXTENSION: DO NOT DUPLICATE -->
+## v0.6.0 — Dual-Track Specs, UU PDP & Audit Trail, Governance/Risk & User Delight
+
+v0.6.0 expands **Prezekc** (`Effective: 2026-12-11`) to **18 skills**, **21 templates**, and **5 workflows**:
+- **Dual-Track Workflow (`Spec-Fast` + `Full P01–P09`):** Adds [`workflows/spec-fast.md`](workflows/spec-fast.md) (`constitution.md`, `spec.md`, `plan.md`, `tasks.md`) alongside formal `PRD/SRS/RTM/SDD`, with mandatory **Clarify** and **Pre-Code Analyze** gates on both tracks.
+- **On-Demand UU PDP (UU No. 27/2022 & PP No. 33/2026) & Audit Trail:** Adds [`skills/pdp-compliance-and-audit/SKILL.md`](skills/pdp-compliance-and-audit/SKILL.md) and [`templates/pdp-audit-checklist.md`](templates/pdp-audit-checklist.md) covering AES-256-GCM + HMAC-SHA256 blind indexes, UTC append-only `audit_logs`, explicit opt-in `user_consents`, and data subject rights.
+- **IT Governance, Feasibility & Risk Management:** Adds [`skills/governance-and-risk/SKILL.md`](skills/governance-and-risk/SKILL.md) and [`templates/risk-register.md`](templates/risk-register.md) (RACI, KPIs, 5-Whys, As-Is vs To-Be, TELOS, ISO 31000 4T risk tracking).
+- **User Delight & Ergonomic UX:** Strengthens `ui-ux-flow`, `ui-design`, and `testing` around 1–3 click primary journeys, perceived performance, Forgiving UX, guided empty states, human microcopy, and UAT usability evaluation.

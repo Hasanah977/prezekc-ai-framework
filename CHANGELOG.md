@@ -149,3 +149,26 @@ CI confirmation for the final release commit must be recorded before publication
 
 ### Inspiration & Attribution
 - Informed by comparative study of [ipalalloi/model-kerja-ai](https://github.com/ipalalloi/model-kerja-ai) (PiGO v14.2, PICO v4.3, PIOM-SDCM v0.9), [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model), [cbrock84/headcount](https://github.com/cbrock84/headcount), [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp), and modern UI/UX anti-slop practices. All Prezekc specifications and Python stdlib tools remain independently authored and technology-agnostic.
+
+## [0.6.0] - 2026-12-11
+
+**Working Model Name:** `Prezekc` · **Effective Date:** `2026-12-11`
+
+### Added
+- **Dual-Track `Spec-Fast Mode` & Pre-Code Gates:**
+  - Added `workflows/spec-fast.md` and starter templates `templates/constitution.md`, `templates/spec.md`, and `templates/plan.md` for lightweight MVP/solo delivery alongside formal `P01–P09`.
+  - Formalized two explicit gates across both tracks: **Clarify Gate** (resolve specification ambiguities `CLQ-*` prior to architectural design) and **Pre-Code Analyze Gate** (stateless *Fresh-Eyes* cross-artifact audit before coding).
+- **On-Demand Personal Data Protection & Audit Trail (Skill #17):**
+  - Added `skills/pdp-compliance-and-audit/SKILL.md` and `templates/pdp-audit-checklist.md` aligned with **UU PDP No. 27/2022 & PP No. 33/2026** (effective 16 January 2027): AES-256-GCM field encryption with `.env`/Keystore key isolation (`key_version`), HMAC-SHA256 blind indexes for searchable/unique columns, UTC append-only `audit_logs` with PII masking, explicit unchecked opt-in `user_consents`, and data subject rights (access/export, rectification, erasure/anonymization).
+- **IT Governance, Feasibility & Risk Management (Skill #18):**
+  - Added `skills/governance-and-risk/SKILL.md` and `templates/risk-register.md` introducing RACI accountability, KPI alignment, TELOS feasibility, and ISO 31000 4T risk tracking (`Treat`, `Transfer`, `Tolerate`, `Terminate`).
+- **Automated tests:** Added `tests/test_v060_features.py`.
+
+### Enhanced
+- **User Delight & Ergonomic UX:** Upgraded `skills/ui-ux-flow/SKILL.md`, `skills/ui-design/SKILL.md`, and `skills/testing/SKILL.md` with the 5 operational laws of systems users love (1–3 click primary journeys, perceived performance & double-submit guards, Forgiving UX with preserved form inputs, guided empty states & human language, and real usability/UAT checks in `P08`).
+- **Deep Analysis:** Upgraded `skills/system-analysis/SKILL.md` with 5-Whys, As-Is vs To-Be comparison, TELOS feasibility, PII identification, and RACI/KPI alignment.
+- **CLI & Validator:** Upgraded `tools/prezekc.py` (`init --mode full|spec-fast`, Dual-Track detection in `status`, updated v0.6.0 routing entry point) and `tools/validate_framework.py` (`--strict` now validates all **18 skills** and **18 strict templates**, **21 templates** total).
+- **Documentation:** Updated `AGENTS.md`, `FRAMEWORK.md`, `README.md`, `docs/installation.md`, and `docs/master-prompt.md` to `Prezekc v0.6.0` (`2026-12-11`).
+
+### Inspiration Note
+- Dual-Track `constitution / spec / clarify / plan / tasks / analyze / implement` workflow concepts were informed by [GitHub Spec Kit](https://github.com/github/spec-kit) and adapted independently into Prezekc's governance and traceability model.

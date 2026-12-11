@@ -14,8 +14,8 @@ CLI = ROOT / 'tools' / 'prezekc.py'
 class V050FeatureTests(unittest.TestCase):
     def test_prezekc_v050_identity_and_governance_in_agents(self):
         agents = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
-        self.assertIn('Prezekc Working Model v0.5.0', agents)
-        self.assertIn('2026-12-06', agents)
+        self.assertIn('PREZEKC-V050-EXTENSION', agents)
+        self.assertIn('Prezekc Working Model', agents)
         self.assertIn('Three-Tier Authority', agents)
         self.assertIn('Elephant–Goldfish Review Pattern', agents)
         self.assertIn('Cognitive Model Tiering', agents)
@@ -59,8 +59,8 @@ class V050FeatureTests(unittest.TestCase):
             )
             self.assertEqual(init_run.returncode, 0, init_run.stdout + init_run.stderr)
             entry = (project / 'AGENTS.md').read_text(encoding='utf-8')
-            self.assertIn('Prezekc Working Model v0.5.0', entry)
-            self.assertIn('2026-12-06', entry)
+            self.assertIn('Prezekc Working Model', entry)
+            self.assertIn('Three-Tier Authority', entry)
 
             (project / 'claude').mkdir()
             (project / 'claude' / 'STATUS.md').write_text('# PICO Status\n', encoding='utf-8')

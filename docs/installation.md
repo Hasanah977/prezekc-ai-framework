@@ -16,6 +16,12 @@ From the framework repository:
 python tools/prezekc.py init --project "D:\Projects\my-app"
 ```
 
+Choose the workflow track with `--mode` (`full` for formal `P01–P09`, or `spec-fast` for lightweight `constitution.md` / `spec.md` / `plan.md` / `tasks.md`):
+
+```powershell
+python tools/prezekc.py init --project "D:\Projects\my-app" --mode spec-fast
+```
+
 To generate entry-point adapters for specific AI coding assistants (or all supported assistants):
 
 ```powershell

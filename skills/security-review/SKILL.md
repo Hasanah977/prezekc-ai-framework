@@ -16,7 +16,7 @@ category: verification
 
 Identify and reduce security and data-privacy risks through **scoped, evidence-based, authorized** reviews. A review is not a security certification or guarantee of zero vulnerabilities.
 
-**Standards Grounding:** OWASP ASVS, OWASP Top 10, OWASP MCP Security Cheat Sheet, and personal data protection principles (e.g., Indonesia UU No. 27/2022 PDP / GDPR).
+**Standards Grounding:** OWASP ASVS, OWASP Top 10, OWASP MCP Security Cheat Sheet, and personal data protection principles (Indonesia **UU No. 27/2022 PDP & PP No. 33/2026**, GDPR). When a project processes Personal Data (PII), coordinate with [`pdp-compliance-and-audit`](../pdp-compliance-and-audit/SKILL.md) to verify AES-256-GCM field encryption + blind indexes, append-only `audit_logs`, and `user_consents` subject-rights endpoints.
 
 ## Activate When
 

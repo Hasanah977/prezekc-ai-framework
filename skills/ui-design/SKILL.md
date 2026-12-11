@@ -31,14 +31,15 @@ Do not activate for backend-only work.
 2. **When a reference image is provided:** Inspect layout, color tokens, typography, spacing, and components; summarize observed structure vs unseen states without guessing; keep visual fidelity while adapting responsively.
 3. **Anti-AI-Slop Discipline:** Avoid unrequested neon/purple gradients, decorative clutter, inconsistent border radii, placeholder *"Lorem ipsum"* copy, or generic dashboard cards unrelated to domain data.
 
-## Field-Tested UX & Microcopy Checklist
+## Field-Tested UX, User Delight & Microcopy Checklist
 
-1. **Form Input Preservation:** Never clear user-entered form values (email, ID numbers, long inputs) on failed login or validation errors.
-2. **Credential & Document Ergonomics:** Provide a clear *Show/Hide Password* toggle with comfortable hit area (`>= 48x48px` on touch targets), self-service password update where relevant, and **reuse already uploaded profile documents/assets** rather than forcing repetitive re-uploads.
-3. **Human Microcopy (`ux-copy`):** Write concise, actionable button labels, empty states, confirmation prompts, and error recovery messages — never expose raw stack traces or vague *"Error occurred"* strings.
-4. **Complete Interaction States & Reactive Updates:** Cover `default`, `loading`, `empty`, `error`, `success`, `disabled`, and `confirmation` states; refresh visible state automatically after mutations without requiring manual browser reload (`F5`).
-5. **Accessibility & Live Verification:** Check semantic landmarks, keyboard focus order, contrast, text scaling, and viewport responsiveness. Verify in a live browser (`browser` subagent or authorized `chrome-devtools-mcp`) or emulator when available; otherwise record visual/runtime checks honestly as `NOT_RUN`.
-6. **Truth-in-UI:** Never render compliance badges, verified seals, or live status indicators for features that are not yet implemented and verified.
+1. **Zero-Friction & Minimum Clicks:** Ensure primary daily actions take **1–3 clicks**, leverage smart defaults and auto-fill, and hide advanced controls behind clean progressive disclosure.
+2. **Form Input Preservation & Forgiving UX:** Never clear user-entered form values (email, ID numbers, long inputs) on failed login or validation errors. Provide polite inline validation explaining *how to fix the issue*, double-submit button guards, and confirmation/Undo paths for consequential actions.
+3. **Credential & Document Ergonomics:** Provide a clear *Show/Hide Password* toggle with comfortable hit area (`>= 48x48px` on touch targets), self-service password update where relevant, and **reuse already uploaded profile documents/assets** rather than forcing repetitive re-uploads.
+4. **Guided Empty States & Human Microcopy (`ux-copy`):** Never show blank empty screens — guide users with a friendly explanation and primary CTA (*"Belum ada data — klik + Tambah untuk mulai"*). Write concise, actionable labels and never expose raw technical jargon (`NULL`, `FK constraint`, `422`, stack traces) or *"Lorem ipsum"*.
+5. **Perceived Performance & Reactive Updates:** Cover `default`, `loading` (skeleton/progress), `empty`, `error`, `success` (clear toast/feedback), `disabled`, and `confirmation` states; refresh visible state automatically after mutations without requiring manual browser reload (`F5`).
+6. **Accessibility & Live Verification:** Check semantic landmarks, keyboard focus order, contrast, text scaling, and viewport responsiveness. Verify in a live browser (`browser` subagent or authorized `chrome-devtools-mcp`) or emulator when available; otherwise record visual/runtime checks honestly as `NOT_RUN`.
+7. **Truth-in-UI:** Never render compliance badges, verified seals, or live status indicators for features that are not yet implemented and verified.
 
 ## Output
 

@@ -290,3 +290,9 @@ Include unresolved defects, blocked checks, and residual risks.
 ## v0.3.0 — TDD, Regression & Evidence
 
 For suitable behavioral changes, use Red–Green–Refactor: write a failing test for expected behavior, implement the smallest fix, then refactor while preserving passing tests. For legacy code, characterization tests can protect current behavior before refactoring. Select test types based on technology and risk. Record executed commands and outputs; `PASS`, `FAIL`, `NOT_RUN`, `BLOCKED` must reflect reality. Use [Quality Evidence Guide](../../docs/engineering-quality.md); structural validation of evidence is not the execution of tests.
+
+<!-- PREZEKC-V060-EXTENSION: DO NOT DUPLICATE -->
+## v0.6.0 — Usability / User Delight Check & PDP Verification
+
+- **Usability & User Satisfaction (UAT):** Beyond functional pass/fail, evaluate real usability on user-facing features where feasible: *Can a first-time user complete primary tasks in 1–3 clicks? Are error messages helpful without clearing form inputs? Is the workflow noticeably faster/clearer than the previous process?* Record real user feedback honestly or mark UAT `NOT_RUN`.
+- **Personal Data & Audit Trail Verification (when PII is in scope):** Verify encrypted DB storage (no plain-text PII at rest), blind-index search/uniqueness, append-only immutability of `audit_logs`, PII masking inside logs, and data subject export/erasure behavior.
