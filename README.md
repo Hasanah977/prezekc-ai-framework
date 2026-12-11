@@ -6,13 +6,12 @@
 
 <p align="center">
   <b>Structured software engineering for AI coding assistants.</b><br>
-  <sub>Working Model: <b>Prezekc v0.6.0</b> (Effective: 2026-12-11) — Dual-Track specs (<code>Spec-Fast</code> &amp; <code>Full P01–P09</code>),<br>
+  <sub>Working Model: <b>Prezekc v0.6.0</b> — Dual-Track specs (<code>Spec-Fast</code> &amp; <code>Full P01–P09</code>),<br>
   IT governance &amp; risk, on-demand UU PDP &amp; audit trail, user-delight UX, and human approval at every gate.</sub>
 </p>
 
 <p align="center">
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Prezekc-v0.6.0-blue.svg?style=for-the-badge&logo=git&logoColor=white" alt="Prezekc v0.6.0"></a>
-  <a href="AGENTS.md"><img src="https://img.shields.io/badge/Effective-2026--12--11-2ea44f?style=for-the-badge" alt="Effective 2026-12-11"></a>
   <a href="https://github.com/Hasanah977/prezekc-ai-framework/actions"><img src="https://img.shields.io/github/actions/workflow/status/Hasanah977/prezekc-ai-framework/framework-validation.yml?branch=main&label=framework%20validation&style=for-the-badge&logo=githubactions&logoColor=white" alt="Framework validation workflow status"></a>
   <a href="#6-quick-start"><img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12 or later"></a>
   <a href="#10-license"><img src="https://img.shields.io/badge/License-Not%20selected-lightgrey?style=for-the-badge" alt="License not selected"></a>
@@ -38,7 +37,6 @@
 
 - **Working Model Name:** `Prezekc`
 - **Active Version:** `v0.6.0`
-- **Effective Date:** `2026-12-11`
 
 You state your goal once. Under **Prezekc**, your assistant chooses the right workflow depth with you (**`Spec-Fast`** for lean MVPs or **`Full P01–P09`** for enterprise/team/academic systems), clarifies ambiguities before designing (**Clarify Gate**), audits cross-artifact consistency with fresh eyes before coding (**Pre-Code Analyze Gate**), applies on-demand **UU PDP / PP 33/2026 & Audit Trail** controls whenever Personal Data is involved, tracks governance & risk (`RACI`, `TELOS`, `risk-register.md`), and crafts systems users genuinely enjoy using. Every substantive response opens with the **Prezekc** model stamp and closes with a concise outcome summary, verification status, version, and effective date.
 
@@ -232,6 +230,6 @@ No open-source license is included yet. Until one is published, all rights stay 
 
 <p align="center">
   <img src="assets/logo-pcs-3d.png" alt="PREZEKC" width="56"><br>
-  <b>Prezekc Working Model v0.6.0</b> · Effective: 2026-12-11<br>
+  <b>Prezekc Working Model v0.6.0</b><br>
   <sub>Dual-Track Specs · Governed &amp; Risk-Aware · PDP-Ready · User-Delight UX · Human-Controlled</sub>
 </p>
